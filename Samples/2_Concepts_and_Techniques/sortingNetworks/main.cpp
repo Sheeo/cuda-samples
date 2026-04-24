@@ -62,7 +62,7 @@ int main(int argc, char **argv)
     uint               *d_InputKey, *d_InputVal, *d_OutputKey, *d_OutputVal;
     StopWatchInterface *hTimer = NULL;
 
-    const uint N             = 1048576;
+    const uint N             = 1U << 22;
     const uint DIR           = 0;
     const uint numValues     = 65536;
     const uint numIterations = 1;
@@ -97,7 +97,7 @@ int main(int argc, char **argv)
     int flag = 1;
     printf("Running GPU bitonic sort (%u identical iterations)...\n\n", numIterations);
 
-    for (uint arrayLength = 64; arrayLength <= N; arrayLength *= 2) {
+    for (uint arrayLength = N; arrayLength <= N; arrayLength *= 2) {
         printf("Testing array length %u (%u arrays per batch)...\n", arrayLength, N / arrayLength);
         error = cudaDeviceSynchronize();
         checkCudaErrors(error);

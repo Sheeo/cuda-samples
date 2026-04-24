@@ -31,7 +31,10 @@
 #include "sortingNetworks_common.h"
 
 // Enables maximum occupancy
-#define SHARED_SIZE_LIMIT 1024U
+#define SHARED_SIZE_LIMIT 4096U
+#define SHARED_BLOCK_THREADS 1024U
+#define SHARED_ELEMS_PER_THREAD (SHARED_SIZE_LIMIT / SHARED_BLOCK_THREADS)
+#define SHARED_COMPARATORS_PER_THREAD ((SHARED_SIZE_LIMIT / 2) / SHARED_BLOCK_THREADS)
 
 // Map to single instructions on G8x / G9x / G100
 #define UMUL(a, b)    __umul24((a), (b))
